@@ -91,6 +91,7 @@ table.st td{padding:4px 0} table.st td:last-child{text-align:right;font-variant-
   <form id="form" autocomplete="off">
     <input id="answer" type="text" placeholder="Land eintippen" autocomplete="off" autocorrect="off"
       autocapitalize="words" spellcheck="false" enterkeyhint="go" inputmode="text" aria-label="Antwort">
+    <button type="submit" class="btn" id="btnOk">OK</button>
     <button type="button" class="btn ghost" id="btnSkip">Weiss<br>nicht</button>
   </form>
 </div>
@@ -116,7 +117,7 @@ table.st td{padding:4px 0} table.st td:last-child{text-align:right;font-variant-
     </table>
     <h3>Lernstand</h3>
     <div class="row"><button class="btn danger" id="btnReset">Lernstand zurücksetzen</button></div>
-    <p class="info">Falsch beantwortete Länder kommen deutlich öfter wieder. Ein Land gilt als gelernt, wenn du es dreimal hintereinander richtig hattest. Ein Fehler setzt es zurück.<br><br>Kartendaten: Natural Earth (gemeinfrei), vereinfacht.</p>
+    <p class="info"><b>App-Version 3</b><br><br>Falsch beantwortete Länder kommen deutlich öfter wieder. Ein Land gilt als gelernt, wenn du es dreimal hintereinander richtig hattest. Ein Fehler setzt es zurück.<br><br>Kartendaten: Natural Earth (gemeinfrei), vereinfacht.</p>
     <div class="row"><button class="btn" id="btnClose">Fertig</button></div>
   </div>
 </div>
@@ -555,6 +556,7 @@ function updateStats(){
 }
 
 $('form').addEventListener('submit',e=>{e.preventDefault();answer(input.value,false)});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();answer(input.value,false)}});
 // Buttons sollen der Eingabe den Fokus nicht stehlen (Tastatur bleibt offen)
 document.querySelectorAll('#form button').forEach(b=>{
   b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());
